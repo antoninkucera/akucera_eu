@@ -1,0 +1,92 @@
+---
+import type { Content } from '../data/content';
+
+interface Props {
+  content: Content['speaking'];
+  locale: string;
+}
+
+const { content, locale } = Astro.props;
+
+// datum je v datech jako "d.m.yyyy"; převedeme na Date kvůli řazení a formátu podle jazyka
+const parseDate = (value: string) => {
+  const [d, m, y] = value.split('.').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+};
+
+const items = [...content.items]
+  .map((item) => ({ ...item, parsed: parseDate(item.date) }))
+  .sort((a, b) => b.parsed.getTime() - a.parsed.getTime());
+
+const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// počet vystoupení po letech pro malý tečkový graf, včetně let bez vystoupení
+const years = items.map((i) => i.parsed.getUTCFullYear());
+const minYear = Math.min(...years);
+const maxYear = Math.max(...years);
+const perYear = Array.from({ length: maxYear - minYear + 1 }, (_, idx) => {
+  const year = minYear + idx;
+  return { year, count: years.filter((y) => y === year).length };
+});
+const chartSummary = `${content.chartLabel}: ${perYear.map((p) => `${p.year} ${p.count}`).join(', ')}`;
+---
+
+<section id="speaking" class="pt-18 pb-10 scroll-mt-6">
+  <h2 class="font-serif font-normal text-4xl sm:text-[44px] leading-tight m-0">{content.title}</h2>
+  <p class="mt-3 mb-10 text-ink-soft max-w-[620px]">{content.subtitle}</p>
+
+  <figure class="m-0 mb-2">
+    <div class="flex items-end gap-2 sm:gap-3 h-[120px] pb-3 border-b border-ink" role="img" aria-label={chartSummary}>
+      {perYear.map((p) => (
+        <div class="flex-1 flex flex-col items-center gap-1.5" aria-hidden="true">
+          <div class="flex flex-col-reverse gap-1.5">
+            {Array.from({ length: p.count }).map(() => (
+              <span class="block size-3.5 rounded-full bg-accent"></span>
+            ))}
+          </div>
+          <span class="font-mono text-xs text-muted">{p.year}</span>
+        </div>
+      ))}
+    </div>
+  </figure>
+
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[640px] border-separate border-spacing-0 text-[15px]">
+      <thead>
+        <tr>
+          <th scope="col" class="w-[14%] text-left align-bottom px-3 py-3.5 border-b border-ink font-mono text-xs font-medium uppercase text-muted">{content.colDate}</th>
+          <th scope="col" class="w-[46%] text-left align-bottom px-3 py-3.5 border-b border-ink font-mono text-xs font-medium uppercase text-muted">{content.colTalk}</th>
+          <th scope="col" class="w-[24%] text-left align-bottom px-3 py-3.5 border-b border-ink font-mono text-xs font-medium uppercase text-muted">{content.colEvent}</th>
+          <th scope="col" class="w-[16%] text-left align-bottom px-3 py-3.5 border-b border-ink font-mono text-xs font-medium uppercase text-muted">{content.colMaterial}</th>
+        </tr>
+      </thead>
+      <tbody class="[&_tr:last-child>*]:border-b-0">
+        {items.map((item) => (
+          <tr>
+            <td class="px-3 py-3.5 border-b border-line align-top font-mono text-[13px] text-muted whitespace-nowrap">
+              <time datetime={item.parsed.toISOString().slice(0, 10)}>{fmt.format(item.parsed)}</time>
+            </td>
+            <th scope="row" class="px-3 py-3.5 border-b border-line align-top text-left font-medium">{item.title}</th>
+            <td class="px-3 py-3.5 border-b border-line align-top text-muted">
+              {item.eventLink ? (
+                <a href={item.eventLink} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-accent">{item.event}</a>
+              ) : (
+                item.event
+              )}
+            </td>
+            <td class="px-3 py-3.5 border-b border-line align-top">
+              <span class="flex flex-wrap gap-x-3 gap-y-1">
+                {item.talkLink && <a href={item.talkLink} target="_blank" rel="noopener noreferrer">{content.linkLabel}</a>}
+                {item.videoLink && <a href={item.videoLink} target="_blank" rel="noopener noreferrer">{content.videoLabel}</a>}
+                {item.pdfLink && <a href={item.pdfLink} target="_blank" rel="noopener noreferrer">{content.pdfLabel}</a>}
+                {item.additionalLinks?.map((l) => (
+                  <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                ))}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,152 +1,96 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SpeakingItemCard from '../components/SpeakingItemCard.astro';
+import Speaking from '../components/Speaking.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { contentEN } from '../data/content';
 
 const c = contentEN;
+
+const facts = [
+  { value: '10+', title: 'Livesport (10+ Years)', text: 'Rose from Web Analyst to Head of BI, overseeing data strategy for 100M+ global users.' },
+  { value: 'VŠE', title: "Master's Degree (Ing.)", text: 'Information Management from the Prague University of Economics and Business.' },
+  { value: 'V87', title: 'Vector87', text: 'Quantitative S&P 500 AI & Data market telemetry.', url: 'https://vector87.com/' },
+  { value: 'DD', title: 'Dobrodata Mentor', text: 'Mentoring non-profit projects and data initiatives.', url: 'https://dobrodata.cz/mentori/antonin-kucera/' }
+];
 ---
 
 <Layout content={c} lang="en">
-  <!-- 1:1 Bio Header -->
-  <section class="py-8 space-y-6">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono">
-      Data Strategist & Head of BI, Data Science & Ad Operations
-    </div>
+  <section class="pt-16 sm:pt-20 pb-12">
+    <p class="m-0 mb-7 font-mono text-[13px] tracking-wide uppercase text-muted">Data Strategist &amp; Head of BI, Data Science &amp; Ad Operations</p>
 
-    <h1 class="text-4xl md:text-5xl font-extrabold text-white font-serif tracking-tight leading-tight">
-      Antonín Kučera: Being data-informed, not data-driven
+    <h1 class="m-0 font-serif font-normal text-[clamp(40px,6vw,72px)] leading-[1.05] tracking-tight">
+      Antonín Kučera: Being data-informed, <em class="text-accent">not data-driven</em>
     </h1>
 
-    <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-slate-300 space-y-4 text-base leading-relaxed">
-      <p>
-        <strong class="text-white">Hello! I am Antonín Kučera</strong>, a data leader with over <strong class="text-white">13 years of experience</strong> in digital consulting and business intelligence. Currently, I work as the <strong class="text-white">Head of Business Intelligence at Livesport</strong>, a global sports media company, where I lead teams of analysts, engineers, and scientists.
+    <div class="mt-10 max-w-[720px] flex flex-col gap-5 text-lg leading-relaxed text-ink-soft">
+      <p class="m-0">
+        <strong class="text-ink font-semibold">Hello! I am Antonín Kučera</strong>, a data leader with over <strong class="text-ink font-semibold">13 years of experience</strong> in digital consulting and business intelligence. Currently, I work as the <strong class="text-ink font-semibold">Head of Business Intelligence at Livesport</strong>, a global sports media company, where I lead teams of analysts, engineers, and scientists.
       </p>
-      
-      <p class="text-indigo-300 font-medium text-lg">
+
+      <p class="m-0 font-serif text-2xl leading-snug text-ink">
         My mission is simple: I don’t just “manage data”—I build data-informed cultures.
       </p>
 
-      <p>
-        I believe that having data isn’t enough. The real challenge and my passion lies in <strong class="text-white">Data Strategy, Governance, AI and Literacy</strong>. I focus on moving from being blindly “data-driven” to being intelligently <strong class="text-white">“data-informed,”</strong> ensuring that insights actually drive revenue and user satisfaction.
+      <p class="m-0">
+        I believe that having data isn’t enough. The real challenge and my passion lies in <strong class="text-ink font-semibold">Data Strategy, Governance, AI and Literacy</strong>. I focus on moving from being blindly “data-driven” to being intelligently <strong class="text-ink font-semibold">“data-informed,”</strong> ensuring that insights actually drive revenue and user satisfaction.
       </p>
     </div>
   </section>
 
-  <!-- Journey Section -->
-  <section class="py-10 border-t border-slate-800/60 space-y-6">
-    <h2 class="text-2xl md:text-3xl font-bold text-white font-serif">My Data Analytics Journey</h2>
+  <section class="pt-14 pb-10 border-t border-ink">
+    <h2 class="font-serif font-normal text-4xl sm:text-[44px] leading-tight m-0 mb-8">My Data Analytics Journey</h2>
 
-    <div class="space-y-4 text-slate-300 leading-relaxed">
-      <p>
-        My path wasn’t linear. I started my career deep in digital marketing, especially in SEO and data analytics. I worked in technical roles, starting at Livesport as a <strong class="text-white">Web Analyst</strong> and <strong class="text-white">ETL Developer</strong>, building pipelines in SQL and R and visualizing data in R Shiny.
+    <div class="max-w-[720px] flex flex-col gap-4 leading-relaxed text-ink-soft">
+      <p class="m-0">
+        My path wasn’t linear. I started my career deep in digital marketing, especially in SEO and data analytics. I worked in technical roles, starting at Livesport as a <strong class="text-ink font-semibold">Web Analyst</strong> and <strong class="text-ink font-semibold">ETL Developer</strong>, building pipelines in SQL and R and visualizing data in R Shiny.
       </p>
-      <p>
+      <p class="m-0">
         I built more complex pipelines and automation, primarily in the MySQL environment and R language. In addition, I handled user research and conducted our first A/B testing.
       </p>
-      <p>
-        Before I started leading the analytics team, I worked as an analyst and researcher, and we began migrating the first data pipelines to <strong class="text-indigo-400">Google Cloud Platform</strong>, which I literally fell in love with.
+      <p class="m-0">
+        Before I started leading the analytics team, I worked as an analyst and researcher, and we began migrating the first data pipelines to <strong class="text-ink font-semibold">Google Cloud Platform</strong>, which I literally fell in love with.
       </p>
-      <p>
-        In 2020, we began building a Business Intelligence team at Livesport as a dedicated unit covering many topics. We built three internal analytical streams focused on specific tasks. My main responsibility was to recruit people, build teams, and align with company strategy. I spend all remaining time testing Google Cloud services, primarily <strong class="text-white">BigQuery</strong>, and working with AI and its impact on BI.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-        <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 font-bold font-mono">10+</div>
-        <div>
-          <h3 class="font-bold text-white text-sm">Livesport (10+ Years)</h3>
-          <p class="text-xs text-slate-400">Rose from Web Analyst to Head of BI, overseeing data strategy for 100M+ global users.</p>
-        </div>
-      </div>
-
-      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3">
-        <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 font-bold font-mono">VŠE</div>
-        <div>
-          <h3 class="font-bold text-white text-sm">Master's Degree (Ing.)</h3>
-          <p class="text-xs text-slate-400">Information Management from the Prague University of Economics and Business.</p>
-        </div>
-      </div>
-
-      <a href="https://vector87.com/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition-colors flex items-start gap-3 group">
-        <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 font-bold font-mono">V87</div>
-        <div>
-          <h3 class="font-bold text-white text-sm group-hover:text-indigo-400 transition-colors flex items-center gap-1">
-            Vector87
-            <svg class="w-3.5 h-3.5 text-slate-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </h3>
-          <p class="text-xs text-slate-400">Quantitative S&amp;P 500 AI &amp; Data market telemetry.</p>
-        </div>
-      </a>
-
-      <a href="https://dobrodata.cz/mentori/antonin-kucera/" target="_blank" rel="noopener noreferrer" class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-colors flex items-start gap-3 group">
-        <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold font-mono">DD</div>
-        <div>
-          <h3 class="font-bold text-white text-sm group-hover:text-emerald-400 transition-colors flex items-center gap-1">
-            Dobrodata Mentor
-            <svg class="w-3.5 h-3.5 text-slate-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </h3>
-          <p class="text-xs text-slate-400">Mentoring non-profit projects and data initiatives.</p>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Public Speaking & Knowledge Sharing with ALL exact links -->
-  <section class="py-10 border-t border-slate-800/60 space-y-6">
-    <div>
-      <h2 class="text-2xl md:text-3xl font-bold text-white font-serif mb-2">🎙️ Public Speaking & Knowledge Sharing</h2>
-      <p class="text-slate-400 text-sm">
-        I am passionate about sharing my experience in building data teams and advocating for data culture. I occasionally speak at data events and podcasts:
+      <p class="m-0">
+        In 2020, we began building a Business Intelligence team at Livesport as a dedicated unit covering many topics. We built three internal analytical streams focused on specific tasks. My main responsibility was to recruit people, build teams, and align with company strategy. I spend all remaining time testing Google Cloud services, primarily <strong class="text-ink font-semibold">BigQuery</strong>, and working with AI and its impact on BI.
       </p>
     </div>
 
-    <div class="space-y-4">
-      {c.speaking.items.map((item) => (
-        <SpeakingItemCard item={item} />
+    <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 m-0 mt-12">
+      {facts.map((f) => (
+        <div class="border-t-2 border-accent pt-4 pb-6">
+          <dt class="font-serif text-4xl leading-none">{f.value}</dt>
+          <dd class="m-0 mt-3">
+            <span class="block font-semibold">
+              {f.url ? <a href={f.url} target="_blank" rel="noopener noreferrer">{f.title}</a> : f.title}
+            </span>
+            <span class="block mt-1 text-sm text-muted">{f.text}</span>
+          </dd>
+        </div>
       ))}
+    </dl>
+  </section>
+
+  <Speaking content={c.speaking} locale={c.writing.dateLocale} />
+
+  <section class="pt-14 pb-6 border-t border-line">
+    <h2 class="font-serif font-normal text-3xl leading-tight m-0 mb-5">What I Write About</h2>
+    <ul class="m-0 pl-5 space-y-1.5 text-ink-soft">
+      <li>Use power of LLM in BigQuery</li>
+      <li>Unlocking the Power of Data: The Livesport Guide to Becoming Data-Informed</li>
+      <li>Being Data Informed, not Data-Driven</li>
+    </ul>
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-7">
+      <a
+        href="https://antoninkucera.substack.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center min-h-12 px-6 bg-ink text-paper rounded-sm font-medium no-underline hover:bg-accent hover:text-paper"
+      >
+        Read Substack Articles
+      </a>
+      <a href="https://vector87.com/" target="_blank" rel="noopener noreferrer" class="py-3">Vector87 &rarr;</a>
     </div>
   </section>
 
-  <!-- What I Write About / Substack -->
-  <section class="py-10 border-t border-slate-800/60">
-    <div class="p-8 rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-3">
-        <h2 class="text-2xl font-bold text-white font-serif">What I Write About</h2>
-        <ul class="space-y-1.5 text-slate-300 text-sm list-disc list-inside">
-          <li>Use power of LLM in BigQuery</li>
-          <li>Unlocking the Power of Data: The Livesport Guide to Becoming Data-Informed</li>
-          <li>Being Data Informed, not Data-Driven</li>
-        </ul>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <a 
-          href="https://vector87.com/" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm transition-all shadow-lg shadow-indigo-600/25 flex items-center gap-2"
-        >
-          <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-          </svg>
-          Vector87 &rarr;
-        </a>
-        <a 
-          href="https://antoninkucera.substack.com/" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/20"
-        >
-          Read Substack Articles &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Form -->
-  <section class="py-10 border-t border-slate-800/60">
-    <ContactForm content={c.contact} />
-  </section>
+  <ContactForm content={c.contact} />
 </Layout>

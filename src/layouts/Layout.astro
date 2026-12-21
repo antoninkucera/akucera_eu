@@ -5,23 +5,31 @@ import type { Content } from '../data/content';
 interface Props {
   content: Content;
   lang?: 'cs' | 'en';
+  // stránka, kterou vyhledávače mají považovat za originál (např. /en/ ukazuje na /)
+  canonicalPath?: string;
 }
 
-const { content, lang = 'cs' } = Astro.props;
+const { content, lang = 'cs', canonicalPath } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://akucera.eu");
+const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site || "https://akucera.eu");
+const homeUrl = lang === 'cs' ? `${baseUrl}/cs/` : `${baseUrl}/`;
+// sekce domovské stránky; z podstránek vedou odkazy zpět na domovskou
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/en/' || Astro.url.pathname === '/cs/';
+const sectionHref = (id: string) => (isHome ? `#${id}` : `${homeUrl}#${id}`);
 ---
 
 <!doctype html>
-<html lang={lang} class="dark scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{content.meta.title}</title>
     <meta name="description" content={content.meta.description} />
     <meta name="author" content="Antonín Kučera" />
+    <meta name="theme-color" content="#F7F5F0" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href={`${baseUrl}/favicon.svg`} type="image/svg+xml" />
 
     <!-- Google tag (gtag.js) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-JS59QVZX6T"></script>
@@ -33,9 +41,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://akucera.
       gtag('config', 'G-JS59QVZX6T');
     </script>
 
-    <!-- hreflang tags for i18n -->
-    <link rel="alternate" hreflang="cs" href="https://akucera.eu/" />
-    <link rel="alternate" hreflang="en" href="https://akucera.eu/en/" />
+    <!-- hreflang: angličtina žije na /, čeština na /cs/ -->
+    <link rel="alternate" hreflang="en" href="https://akucera.eu/" />
+    <link rel="alternate" hreflang="cs" href="https://akucera.eu/cs/" />
     <link rel="alternate" hreflang="x-default" href="https://akucera.eu/" />
 
     <!-- Open Graph -->
@@ -87,67 +95,40 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://akucera.
       ]
     })} />
   </head>
-  <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
-    <!-- Background glow effect -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl"></div>
-      <div class="absolute top-1/3 -right-40 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
-    </div>
-
-    <!-- Container wrapper -->
-    <div class="relative z-10 max-w-4xl mx-auto px-6 py-8 flex-1 flex flex-col w-full">
-      <!-- Navigation Header -->
-      <header class="flex flex-col sm:flex-row items-center justify-between py-6 border-b border-slate-800/60 mb-12 gap-4">
-        <a href={lang === 'cs' ? `${baseUrl}/` : `${baseUrl}/en/`} class="group flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-blue-400 p-0.5 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-300">
-            <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center font-mono font-bold text-indigo-400 text-sm">
-              AK
-            </div>
-          </div>
-          <div>
-            <span class="font-bold text-lg tracking-tight text-white group-hover:text-indigo-400 transition-colors block leading-none mb-1">
-              Antonín Kučera
-            </span>
-            <span class="text-xs text-slate-400 font-mono block">Data Strategist & Head of BI</span>
-          </div>
+  <body class="min-h-screen flex flex-col">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex-1 flex flex-col w-full">
+      <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5 sm:py-7 border-b border-ink">
+        <a href={homeUrl} class="font-serif text-2xl font-medium text-ink no-underline hover:text-accent">
+          Antonín Kučera
         </a>
 
-        <div class="flex items-center gap-6">
-          <nav class="flex items-center gap-4 text-xs sm:text-sm font-medium text-slate-400">
-            <a href="#about" class="hover:text-slate-100 transition-colors">{content.nav.about}</a>
-            <a href="#topics" class="hover:text-slate-100 transition-colors">{content.nav.topics}</a>
-            <a href="#speaking" class="hover:text-slate-100 transition-colors">{content.nav.speaking}</a>
-            <a href="#substack" class="hover:text-indigo-400 transition-colors">{content.nav.substack}</a>
-            <a href="#contact" class="hover:text-slate-100 transition-colors">{content.nav.contact}</a>
-          </nav>
-
-          <!-- i18n Language Switcher -->
-          <a 
-            href={`${baseUrl}${content.nav.langSwitchUrl}`} 
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px]" aria-label="Main">
+          <a href={sectionHref('topics')} class="py-2.5 text-ink no-underline hover:text-accent">{content.nav.topics}</a>
+          <a href={sectionHref('writing')} class="py-2.5 text-ink no-underline hover:text-accent">{content.nav.writing}</a>
+          <a href={sectionHref('speaking')} class="py-2.5 text-ink no-underline hover:text-accent">{content.nav.speaking}</a>
+          <a href={sectionHref('contact')} class="py-2.5 text-ink no-underline hover:text-accent">{content.nav.contact}</a>
+          <a
+            href={`${baseUrl}${content.nav.langSwitchUrl}`}
             title={content.nav.langSwitchLabel}
-            class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-500/50 text-indigo-400 font-mono text-xs font-semibold transition-all hover:scale-105"
+            hreflang={lang === 'cs' ? 'en' : 'cs'}
+            class="py-2.5 font-mono text-[13px] text-muted no-underline hover:text-accent"
           >
-            {content.nav.langSwitch}
+            <span class={lang === 'cs' ? 'text-ink' : ''}>CZ</span> / <span class={lang === 'en' ? 'text-ink' : ''}>EN</span>
           </a>
-        </div>
+        </nav>
       </header>
 
-      <!-- Main Content -->
       <main class="flex-1">
         <slot />
       </main>
 
-      <!-- Footer -->
-      <footer class="mt-20 pt-8 border-t border-slate-800/60 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-        <div>
-          &copy; {new Date().getFullYear()} Antonín Kučera. Všechna práva vyhrazená.
-        </div>
-        <div class="flex items-center gap-4 font-mono">
-          <a href={`${baseUrl}/llms.txt`} class="hover:text-indigo-400 transition-colors">/llms.txt</a>
-          <span class="text-slate-700">•</span>
-          <a href={`${baseUrl}/llms-full.txt`} class="hover:text-indigo-400 transition-colors">/llms-full.txt</a>
-        </div>
+      <footer class="flex flex-wrap items-center justify-between gap-3 pt-6 pb-10 border-t border-line text-[13px] text-muted">
+        <span>&copy; {new Date().getFullYear()} Antonín Kučera. {content.footer.rights}</span>
+        <span class="font-mono">
+          <a href={`${baseUrl}/llms.txt`} class="text-muted hover:text-accent">/llms.txt</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`${baseUrl}/llms-full.txt`} class="text-muted hover:text-accent">/llms-full.txt</a>
+        </span>
       </footer>
     </div>
   </body>
