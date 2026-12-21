@@ -1,5 +1,7 @@
 ---
 import type { Content } from '../data/content';
+import { fetchFeed, type SubstackPost } from '../lib/substack.js';
+import snapshot from '../data/substack-posts.json';
 
 interface Props {
   content: Content['writing'];
@@ -7,81 +9,27 @@ interface Props {
 
 const { content } = Astro.props;
 
-interface SubstackPost {
-  title: string;
-  link: string;
-  date: Date;
-  description: string;
-}
-
-let posts: SubstackPost[] = [];
-
+// Substack (Cloudflare) blokuje servery GitHub Actions (HTTP 403), takže build na GitHubu
+// feed nestáhne. Proto se zkusí živý feed a při selhání se použije snapshot z repa,
+// který se obnovuje lokálně přes `npm run feed:update`. Viz README.
+let source: SubstackPost[];
 try {
-  const res = await fetch('https://antoninkucera.substack.com/feed', {
-    headers: { 'User-Agent': 'Mozilla/5.0' }
-  });
-  if (res.ok) {
-    const xmlText = await res.text();
-    const itemMatches = xmlText.match(/<item>[\s\S]*?<\/item>/g) || [];
-
-    for (const itemXml of itemMatches) {
-      const titleMatch = itemXml.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) || itemXml.match(/<title>(.*?)<\/title>/);
-      const linkMatch = itemXml.match(/<link>(.*?)<\/link>/);
-      const pubDateMatch = itemXml.match(/<pubDate>(.*?)<\/pubDate>/);
-      const descMatch = itemXml.match(/<description><!\[CDATA\[(.*?)\]\]><\/description>/) || itemXml.match(/<description>(.*?)<\/description>/);
-
-      const title = titleMatch ? titleMatch[1].trim() : '';
-      const link = linkMatch ? linkMatch[1].trim() : '';
-      const date = new Date(pubDateMatch ? pubDateMatch[1].trim() : '');
-      let description = descMatch ? descMatch[1].replace(/<[^>]*>/g, '').trim() : '';
-
-      if (!title || title.toLowerCase().includes('coming soon') || Number.isNaN(date.getTime())) continue;
-
-      if (description.length > 160) {
-        description = description.slice(0, 160) + '...';
-      }
-
-      posts.push({ title, link, date, description });
-    }
-  }
+  source = await fetchFeed();
 } catch (e) {
-  console.warn('Failed to fetch Substack RSS feed:', e);
+  console.warn(`[substack] ${e instanceof Error ? e.message : e}; using snapshot from src/data/substack-posts.json`);
+  source = snapshot;
 }
 
-if (posts.length === 0) {
-  posts = [
-    {
-      title: "Mastering Tableau Cloud Logs: From S3 to a hundreds fields in BigQuery",
-      link: "https://antoninkucera.substack.com/p/mastering-tableau-cloud-logs-from-s3-to-a-hundreds-fields-in-bigquery",
-      date: new Date('2026-03-06'),
-      description: "How to process, transform and ingest Tableau Cloud audit logs into BigQuery for enterprise telemetry."
-    },
-    {
-      title: "No Blueprint Exists: Why AI Made Me Double Down on Being 'Data-Informed'",
-      link: "https://antoninkucera.substack.com/p/no-blueprint-exists-why-ai-made-me-double-down-on-being-data-informed",
-      date: new Date('2025-12-07'),
-      description: "Navigating the AI era requires strategy, governance, and data literacy over blind automation."
-    },
-    {
-      title: "BigQuery Overview: A New Navigation Hub in the Complex analytics platform",
-      link: "https://antoninkucera.substack.com/p/bigquery-overview-a-new-navigation-hub-in-the-complex-analytics-platform",
-      date: new Date('2026-01-11'),
-      description: "A practical guide to navigating BigQuery tools, datasets, and modern cloud architecture."
-    }
-  ];
-}
-
-// Substack feed nese jen jeden jazyk pro celý blog, ne pro článek.
+// Feed nese jen jeden jazyk pro celý blog, ne pro článek.
 // Český článek proto poznáme podle české diakritiky v nadpisu (anglické nadpisy ji nemají).
-const decodeEntities = (s: string) => s.replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
-const isCzech = (title: string) => /[áčďéěíňóřšťúůýž]/i.test(decodeEntities(title));
+const isCzech = (title: string) => /[áčďéěíňóřšťúůýž]/i.test(title);
 
-if (content.hideCzechPosts) {
-  posts = posts.filter((p) => !isCzech(p.title));
-}
-
-// vždy od nejnovějšího, bez ohledu na pořadí ve feedu nebo v záložních datech
-posts = posts.sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 4);
+const posts = source
+  .filter((p) => !(content.hideCzechPosts && isCzech(p.title)))
+  .map((p) => ({ ...p, date: new Date(p.date) }))
+  // vždy od nejnovějšího, bez ohledu na pořadí ve feedu nebo ve snapshotu
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 4);
 
 const fmt = new Intl.DateTimeFormat(content.dateLocale, { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
