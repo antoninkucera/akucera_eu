@@ -16,7 +16,7 @@ Personal site of Antonín Kučera. Static Astro + Tailwind CSS v4, deployed to G
 - `src/data/content.ts` holds all copy for both languages (`contentEN`, `contentCS`) and the list of talks. Edit text here, not in components.
 - `src/components/Home.astro` is the single homepage body. `src/pages/index.astro` (English), `src/pages/cs/index.astro` (Czech) and `src/pages/en/index.astro` (legacy URL, canonical to `/`) only pass the language.
 - `src/components/Speaking.astro` renders the talks chart and table, sorted by date; talk counts per year are computed from the data.
-- `src/components/SubstackArticles.astro` reads the Substack RSS feed at build time, newest first, with a static fallback list.
+- `src/components/SubstackArticles.astro` reads the Substack RSS feed at build time, newest first, with a static fallback list. The English page hides Czech posts (`writing.hideCzechPosts`): the feed has one language for the whole blog, so a post counts as Czech when its title contains Czech diacritics. The Czech page shows all posts.
 - `src/pages/antonin-kucera-data-strategist-head-of-bi.astro` is the long bio page (English only).
 
 ## Languages

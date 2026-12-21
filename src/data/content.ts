@@ -54,6 +54,8 @@ export interface Content {
     btnSubscribe: string;
     viewAll: string;
     dateLocale: string;
+    // skrýt české články (feed nemá jazyk u článku, poznají se podle diakritiky v nadpisu)
+    hideCzechPosts: boolean;
   };
   speaking: {
     title: string;
@@ -262,7 +264,8 @@ export const contentEN: Content = {
     title: "Writing",
     btnSubscribe: "Subscribe on Substack",
     viewAll: "All articles on Substack",
-    dateLocale: "en-GB"
+    dateLocale: "en-GB",
+    hideCzechPosts: true
   },
   speaking: {
     title: "Speaking",
@@ -354,7 +357,8 @@ export const contentCS: Content = {
     title: "Články",
     btnSubscribe: "Odebírat na Substacku",
     viewAll: "Všechny články na Substacku",
-    dateLocale: "cs-CZ"
+    dateLocale: "cs-CZ",
+    hideCzechPosts: false
   },
   speaking: {
     title: "Přednášky",
