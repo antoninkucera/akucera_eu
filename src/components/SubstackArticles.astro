@@ -71,6 +71,15 @@ if (posts.length === 0) {
   ];
 }
 
+// Substack feed nese jen jeden jazyk pro celý blog, ne pro článek.
+// Český článek proto poznáme podle české diakritiky v nadpisu (anglické nadpisy ji nemají).
+const decodeEntities = (s: string) => s.replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+const isCzech = (title: string) => /[áčďéěíňóřšťúůýž]/i.test(decodeEntities(title));
+
+if (content.hideCzechPosts) {
+  posts = posts.filter((p) => !isCzech(p.title));
+}
+
 // vždy od nejnovějšího, bez ohledu na pořadí ve feedu nebo v záložních datech
 posts = posts.sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 4);
 
