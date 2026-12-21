@@ -1,0 +1,74 @@
+[
+  {
+    "title": "More than one in five data job postings now requires generative AI.",
+    "link": "https://antoninkucera.substack.com/p/more-than-one-in-five-data-job-postings",
+    "date": "2026-12-21",
+    "description": "I read 690 detailed job postings for data roles from 182 employers: data engineers, analysts, analytics engineers, architects, BI developers and data scientists..."
+  },
+  {
+    "title": "Why Nobody Talks About BigQuery at Meetups (Even Though It Out-Hires Microsoft Fabric by 71%)",
+    "link": "https://antoninkucera.substack.com/p/why-nobody-talks-about-bigquery-at",
+    "date": "2026-12-09",
+    "description": "Comparing conference and meetup buzz against real enterprise job postings across Databricks, Snowflake, BigQuery, Microsoft Fabric, and Amazon Redshift."
+  },
+  {
+    "title": "Who Is Actually Hiring Data & AI Engineers in Central Europe? (Czechia Enterprise Snapshot)",
+    "link": "https://antoninkucera.substack.com/p/who-is-actually-hiring-data-and-ai",
+    "date": "2026-12-07",
+    "description": "Subtitle: Inside 442 live openings pulled directly from corporate ATS portals: traditional energy, banking, and industrial firms lead volume, while AI Developer..."
+  },
+  {
+    "title": "Knowledge engineer se vrací",
+    "link": "https://antoninkucera.substack.com/p/knowledge-engineer-se-vraci",
+    "date": "2026-11-23",
+    "description": "Market Brief #1"
+  },
+  {
+    "title": "The Knowledge Engineer Is Coming Back",
+    "link": "https://antoninkucera.substack.com/p/the-knowledge-engineer-is-coming",
+    "date": "2026-11-23",
+    "description": "Market Brief #1"
+  },
+  {
+    "title": "What should I learn to succeed in AI and data?",
+    "link": "https://antoninkucera.substack.com/p/what-should-i-learn-to-succeed-in",
+    "date": "2026-11-02",
+    "description": "I’ve explored this a little in this introductory article and, over the longer term, through the Vector 87 project."
+  },
+  {
+    "title": "Co bych se měl učit, abych uspěl v AI a datech?",
+    "link": "https://antoninkucera.substack.com/p/co-bych-se-mel-ucit-abych-uspel-v",
+    "date": "2026-11-02",
+    "description": "Trochu jsem to rozebral v tomto úvodním článku a dlouhodobě v projektu Vector 87"
+  },
+  {
+    "title": "The End of SQL Workers: Turning Analytics from a Ticket Factory into an Internal Platform",
+    "link": "https://antoninkucera.substack.com/p/the-end-of-sql-workers-turning-analytics",
+    "date": "2026-10-17",
+    "description": "Why human database interfaces are obsolete, how analysts become orchestrators of their own agent teams, and why change management is the hardest part."
+  },
+  {
+    "title": "Mastering Tableau Cloud Logs: From S3 to a hundreds fields in BigQuery",
+    "link": "https://antoninkucera.substack.com/p/mastering-tableau-cloud-logs-from-s3-to-a-hundreds-fields-in-bigquery",
+    "date": "2026-03-06",
+    "description": "The Problem"
+  },
+  {
+    "title": "BigQuery Overview: Nový rozcestník v komplexním světě dat",
+    "link": "https://antoninkucera.substack.com/p/bigquery-overview-novy-rozcestnik-v-komplexnim-svete-dat",
+    "date": "2026-01-11",
+    "description": "Google BigQuery nedávno představilo novinku v podobě sekce „Overview“. Tuto funkci si můžeme představit jako rozcestník, který usnadňuje navigaci a celkové ovlá..."
+  },
+  {
+    "title": "BigQuery Overview: A New Navigation Hub in the Complex analytics platform",
+    "link": "https://antoninkucera.substack.com/p/bigquery-overview-a-new-navigation-hub-in-the-complex-analytics-platform",
+    "date": "2026-01-11",
+    "description": "Google BigQuery recently introduced a new feature: the \"Overview\" section."
+  },
+  {
+    "title": "No Blueprint Exists: Why AI Made Me Double Down on Being \"Data-Informed\"",
+    "link": "https://antoninkucera.substack.com/p/no-blueprint-exists-why-ai-made-me-double-down-on-being-data-informed",
+    "date": "2025-12-07",
+    "description": "For over a decade, I’ve worked in data."
+  }
+]
