@@ -1,0 +1,85 @@
+---
+// Společné tělo domovské stránky pro všechny jazykové varianty (/, /en/, /cs/)
+import Layout from '../layouts/Layout.astro';
+import Speaking from './Speaking.astro';
+import SubstackArticles from './SubstackArticles.astro';
+import ContactForm from './ContactForm.astro';
+import { contentCS, contentEN } from '../data/content';
+
+interface Props {
+  lang: 'cs' | 'en';
+  canonicalPath?: string;
+}
+
+const { lang, canonicalPath } = Astro.props;
+const c = lang === 'cs' ? contentCS : contentEN;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
+
+// počet vystoupení a první rok se počítají z dat, aby číslo v pruhu nezastaralo
+const talkYears = c.speaking.items.map((i) => Number(i.date.split('.')[2]));
+const stats = c.stats.map((s) => ({
+  value: s.value.replace('{talks}', String(c.speaking.items.length)),
+  label: s.label.replace('{since}', String(Math.min(...talkYears)))
+}));
+---
+
+<Layout content={c} lang={lang} canonicalPath={canonicalPath}>
+  <section class="pt-16 sm:pt-22 pb-16 sm:pb-18">
+    <p class="m-0 mb-7 font-mono text-[13px] tracking-wide uppercase text-muted">{c.hero.eyebrow}</p>
+    <h1 class="m-0 font-serif font-normal text-[clamp(44px,7vw,96px)] leading-none tracking-tight">
+      {c.hero.title1} <em class="text-accent whitespace-nowrap">{c.hero.title2}</em>
+    </h1>
+    <p class="mt-9 mb-0 max-w-[600px] text-lg sm:text-[19px] leading-relaxed text-ink-soft">{c.hero.description}</p>
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-10">
+      <a
+        href="https://antoninkucera.substack.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center min-h-12 px-6 bg-ink text-paper rounded-sm font-medium no-underline hover:bg-accent hover:text-paper"
+      >
+        {c.hero.btnNewsletter}
+      </a>
+      <a href={`${baseUrl}/antonin-kucera-data-strategist-head-of-bi/`} class="py-3">{c.hero.moreAbout}</a>
+      <a href="https://github.com/antoninkucera" target="_blank" rel="noopener noreferrer" class="py-3">GitHub</a>
+      <a href="https://www.linkedin.com/in/antoninkucera/" target="_blank" rel="noopener noreferrer" class="py-3">LinkedIn</a>
+      <a href="https://vector87.com/" target="_blank" rel="noopener noreferrer" class="py-3">Vector87</a>
+    </div>
+  </section>
+
+  <dl class="grid grid-cols-2 lg:grid-cols-4 m-0 border-y border-ink">
+    {stats.map((s, i) => (
+      <div class:list={['py-7 pr-6', i % 2 === 1 && 'pl-6 border-l border-line', i === 2 && 'lg:pl-6 lg:border-l lg:border-line', i >= 2 && 'border-t border-line lg:border-t-0']}>
+        <dt class="font-serif text-4xl sm:text-5xl leading-none">{s.value}</dt>
+        <dd class="m-0 mt-2 text-sm text-muted">{s.label}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <section id="topics" class="pt-24 pb-10 scroll-mt-6">
+    <h2 class="font-serif font-normal text-4xl sm:text-[44px] leading-tight m-0 mb-12">{c.topicsSection.title}</h2>
+    <div class="grid gap-10 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
+      {c.topicsSection.items.map((item, i) => (
+        <div class="border-t-2 border-accent pt-5">
+          <div class="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, '0')}</div>
+          <h3 class="mt-2 mb-3 text-[21px] font-semibold">{item.title}</h3>
+          <p class="m-0 text-ink-soft">{item.description}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-12 mb-0 pt-5 border-t border-line text-ink-soft">
+      {c.topicsSection.alsoLabel}:{' '}
+      {c.topicsSection.also.map((a, i) => (
+        <>
+          {a.url ? <a href={a.url} target="_blank" rel="noopener noreferrer">{a.label}</a> : a.label}
+          {i < c.topicsSection.also.length - 1 && <span aria-hidden="true"> · </span>}
+        </>
+      ))}
+    </p>
+  </section>
+
+  <SubstackArticles content={c.writing} />
+
+  <Speaking content={c.speaking} locale={c.writing.dateLocale} />
+
+  <ContactForm content={c.contact} />
+</Layout>

@@ -1,15 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300..700&family=Overpass+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
+/* Redakční vzhled: papírové pozadí, inkoustový text, jediná akcentová barva */
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "Overpass Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: #F7F5F0;
+  --color-paper-deep: #E6E1D6;
+  --color-ink: #16181D;
+  --color-ink-soft: #33363D;
+  --color-muted: #5A5D66;
+  --color-line: #DDD8CC;
+  --color-field: #B8B2A4;
+  --color-accent: #1F3FAE;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    @apply bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300;
+    @apply bg-paper text-ink antialiased selection:bg-accent selection:text-paper;
+  }
+
+  a {
+    @apply text-accent underline-offset-4 hover:text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }

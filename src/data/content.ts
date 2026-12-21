@@ -10,14 +10,15 @@ export interface SpeakingItem {
   type?: 'conference' | 'podcast' | 'meetup';
 }
 
-export interface TopicCard {
+export interface FocusArea {
   id: string;
   title: string;
   description: string;
-  tags: string[];
-  icon: 'strategy' | 'sports' | 'ai' | 'betting' | 'education' | 'data' | 'github' | 'tech';
-  link?: string;
-  linkText?: string;
+}
+
+export interface LinkItem {
+  label: string;
+  url?: string;
 }
 
 export interface Content {
@@ -26,50 +27,45 @@ export interface Content {
     description: string;
   };
   nav: {
-    about: string;
     topics: string;
+    writing: string;
     speaking: string;
-    substack: string;
     contact: string;
-    langSwitch: string;
     langSwitchUrl: string;
     langSwitchLabel: string;
   };
   hero: {
-    tagline: string;
+    eyebrow: string;
     title1: string;
     title2: string;
     description: string;
-    btnSubstack: string;
-    btnVector87: string;
-    btnGithub: string;
+    btnNewsletter: string;
+    moreAbout: string;
   };
-  bio: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    readMoreBio: string;
-    p1: string;
-    p2: string;
-    p3: string;
-    p4: string;
-    vseTag: string;
-  };
-  substack: {
-    badge: string;
-    title: string;
-    description: string;
-    btnSubscribe: string;
-    hint: string;
-  };
+  stats: Array<{ value: string; label: string }>;
   topicsSection: {
     title: string;
-    subtitle: string;
-    items: TopicCard[];
+    items: FocusArea[];
+    alsoLabel: string;
+    also: LinkItem[];
+  };
+  writing: {
+    title: string;
+    btnSubscribe: string;
+    viewAll: string;
+    dateLocale: string;
   };
   speaking: {
     title: string;
     subtitle: string;
+    chartLabel: string;
+    colDate: string;
+    colTalk: string;
+    colEvent: string;
+    colMaterial: string;
+    linkLabel: string;
+    videoLabel: string;
+    pdfLabel: string;
     items: SpeakingItem[];
   };
   contact: {
@@ -80,11 +76,133 @@ export interface Content {
     messageLabel: string;
     submitBtn: string;
     sending: string;
+    sent: string;
     success: string;
     error: string;
     spamNote: string;
+    mailSubject: string;
+  };
+  footer: {
+    rights: string;
   };
 }
+
+const speakingItems: SpeakingItem[] = [
+  {
+    date: "26.11.2026",
+    title: "Panel: AI už máme. A co teď?",
+    event: "Primetime for Big Data 2026",
+    eventLink: "https://www.primetimefor.cz",
+    talkLink: "https://www.primetimefor.cz/program",
+    type: "conference"
+  },
+  {
+    date: "26.5.2026",
+    title: "Panel: Technical Debt as a Strategic Lever",
+    event: "IDC CIO Summit Czechia 2026",
+    eventLink: "https://event.idc.com/event/cio-summit-czechia/",
+    talkLink: "https://event.idc.com/event/cio-summit-czechia/agenda/",
+    type: "conference"
+  },
+  {
+    date: "27.11.2025",
+    title: "BI leader: agent with a licence \"to change\"",
+    event: "DataDay 2025",
+    eventLink: "http://dataday.cz",
+    pdfLink: "https://akucera.eu/wp-content/uploads/2025/12/dataday_2025_final_final.pdf",
+    type: "conference"
+  },
+  {
+    date: "17.3.2025",
+    title: "IT Talks podcast interview",
+    event: "IT Talks Podcast",
+    videoLink: "https://www.youtube.com/watch?v=D3-n9W7-Mcg",
+    type: "podcast"
+  },
+  {
+    date: "20.11.2024",
+    title: "Data Cleaning with SQL and ML",
+    event: "DataDay 2024",
+    eventLink: "http://dataday.cz",
+    pdfLink: "https://akucera.eu/wp-content/uploads/2025/12/dataday_1124_final.pdf",
+    type: "conference"
+  },
+  {
+    date: "14.9.2024",
+    title: "MeasureCamp Czechia 2023 / 2024",
+    event: "MeasureCamp Czechia",
+    talkLink: "https://czechia.measurecamp.org/2023/09/14/measurecamp-czechia-2023/",
+    type: "conference"
+  },
+  {
+    date: "25.5.2023",
+    title: "Global Expansion based on Data",
+    event: "BI Meetup",
+    talkLink: "https://cz.linkedin.com/posts/antoninkucera_dostal-jsem-mo%C5%BEnost-promluvit-na-bi-networking-activity-7062419892796317696-kzQB",
+    type: "meetup"
+  },
+  {
+    date: "23.5.2023",
+    title: "dCast - I see business intelligence as the brain of the company",
+    event: "dCast Podcast",
+    talkLink: "https://open.spotify.com/episode/3KPbPpOyFbZvxO5GQXOfvl?si=9J6vYAz5TGCK-brA823Snw",
+    type: "podcast"
+  },
+  {
+    date: "26.1.2023",
+    title: "DataTalk podcast #23 - Head of BI at Livesport",
+    event: "DataTalk Podcast",
+    talkLink: "https://open.spotify.com/episode/4YYogcfxPUOQYBEgid4czi",
+    additionalLinks: [
+      { label: "Ceskepodcasty.cz", url: "https://ceskepodcasty.cz/podcast/data-talk/data-talk-23-antonin-kucera-livesport" },
+      { label: "DataTalk.cz", url: "https://www.datatalk.cz/podcast/epizoda-23" }
+    ],
+    type: "podcast"
+  },
+  {
+    date: "4.1.2023",
+    title: "SharkTalk - Not all analysts are the same!",
+    event: "SharkTalk",
+    videoLink: "https://www.youtube.com/watch?v=13gLng75IgQ",
+    type: "podcast"
+  },
+  {
+    date: "10.6.2022",
+    title: "Being data-informed, not data-driven",
+    event: "WebExpo Conference 2022",
+    talkLink: "https://webexpo.net/prague2022/talk/being-data-informed-not-data-driven-is-where-it-s-at.html",
+    videoLink: "https://slideslive.com/38984439/being-datainformed-not-datadriven?ref=folder-104209",
+    type: "conference"
+  },
+  {
+    date: "21.10.2021",
+    title: "Cookie bar optimization: Possible impact on data quality",
+    event: "Data Restart 2021",
+    talkLink: "https://www.datarestart.cz/2021",
+    type: "conference"
+  },
+  {
+    date: "4.9.2021",
+    title: "Cookie bar optimization",
+    event: "MeasureCamp Czechia 2021",
+    type: "conference"
+  },
+  {
+    date: "5.9.2020",
+    title: "From raw data to User Journey",
+    event: "MeasureCamp Czechia 2020",
+    talkLink: "https://docs.google.com/presentation/d/1mRk4UIY0XuUFhj4dYue0_K3uYtA-e2GoJ60GkLnlvPs/edit#slide=id.g944c65bc40_0_19",
+    eventLink: "https://czechia.measurecamp.org/",
+    type: "conference"
+  },
+  {
+    date: "21.11.2019",
+    title: "Data analytics for 130+ applications",
+    event: "Tech Event",
+    videoLink: "https://www.youtube.com/watch?v=Des8UJYxdPE",
+    type: "conference"
+  }
+];
 
 export const contentEN: Content = {
   meta: {
@@ -92,241 +210,89 @@ export const contentEN: Content = {
     description: "Data Strategist & Head of BI, Data Science & Ad Operations at Livesport. Focus on Sports Data, AI in Analytics, Data Strategy, and iGaming."
   },
   nav: {
-    about: "About",
-    topics: "Focus Areas",
-    speaking: "Public Speaking",
-    substack: "Substack",
+    topics: "Focus",
+    writing: "Writing",
+    speaking: "Speaking",
     contact: "Contact",
-    langSwitch: "CZ",
     langSwitchUrl: "/cs/",
     langSwitchLabel: "Česká verze"
   },
   hero: {
-    tagline: "Head of BI @ Livesport · Data Strategist · AI & Cloud",
+    eyebrow: "Head of BI, Data Science & Ad Ops · Livesport",
     title1: "Being data-informed,",
-    title2: "not data-driven",
-    description: "Hello! I am Antonín Kučera, a data leader with over 13 years of experience in digital consulting and business intelligence. Currently, I work as the Head of Business Intelligence at Livesport, leading teams of analysts, engineers, and scientists.",
-    btnSubstack: "Read my Substack",
-    btnVector87: "Vector87 (Market Telemetry)",
-    btnGithub: "GitHub Profile"
+    title2: "not data-driven.",
+    description: "I build data cultures where insight actually changes decisions. 13+ years across digital consulting and business intelligence. Today I lead analysts, engineers and data scientists at Livesport, a sports data company serving 100M+ fans.",
+    btnNewsletter: "Read the newsletter",
+    moreAbout: "More about me"
   },
-  bio: {
-    badge: "13+ years of experience",
-    title: "Data Strategist & Head of BI, Data Science & Ad Operations",
-    subtitle: "Building data-informed cultures that drive revenue and user satisfaction.",
-    readMoreBio: "More about me",
-    p1: "Hello! I am Antonín Kučera, a data leader with over 13 years of experience in digital consulting and business intelligence.",
-    p2: "Currently, I work as the Head of Business Intelligence at Livesport, a global sports media company, where I lead teams of analysts, engineers, and scientists.",
-    p3: "My mission is simple: I don't just 'manage data' — I build data-informed cultures.",
-    p4: "I believe that having data isn't enough. The real challenge and my passion lies in Data Strategy, Governance, AI and Literacy. I focus on moving from being blindly 'data-driven' to being intelligently 'data-informed,' ensuring that insights actually drive revenue and user satisfaction.",
-    vseTag: "Master's Degree in Information Management from Prague University of Economics and Business (VŠE)"
-  },
-  substack: {
-    badge: "Substack Blog & Newsletter",
-    title: "What I Write About",
-    description: "Unlocking the power of data, using LLM agents in BigQuery, building data-informed teams, and cloud architecture.",
-    btnSubscribe: "Subscribe on Substack",
-    hint: "Join readers at antoninkucera.substack.com"
-  },
+  stats: [
+    { value: "13+", label: "years in data & BI" },
+    { value: "100M+", label: "fans behind the data I work with" },
+    { value: "{talks}", label: "talks & podcasts since {since}" },
+    { value: "VŠE", label: "Ing., Information Management" }
+  ],
   topicsSection: {
-    title: "Focus Areas & Expertise",
-    subtitle: "Key domains, analytical topics, and open-source activities.",
+    title: "What I work on",
     items: [
       {
         id: "bi-ai",
-        title: "BI & AI in Data Analytics",
-        description: "Combining modern Business Intelligence with Generative AI and LLM agents in BigQuery to automate data cleaning and extract actionable insights.",
-        tags: ["BigQuery", "LLM Agents", "dbt", "Looker"],
-        icon: "ai"
-      },
-      {
-        id: "sports-data",
-        title: "Sports & Football Data",
-        description: "Processing and analyzing real-time sports telemetry, match statistics, and fan engagement metrics for over 100 million global users.",
-        tags: ["Sports Analytics", "Real-Time Data", "Livesport"],
-        icon: "sports"
+        title: "BI & AI in analytics",
+        description: "Generative AI and LLM agents inside BigQuery to clean data and surface insight, on a modern dbt and Looker stack."
       },
       {
         id: "strategy",
-        title: "Data Strategies & Governance",
-        description: "Designing enterprise data roadmaps, data literacy programs, and governance frameworks that turn raw metrics into sustainable revenue.",
-        tags: ["Data Governance", "Data Culture", "Cloud Architecture"],
-        icon: "strategy"
+        title: "Data strategy & governance",
+        description: "Roadmaps, data literacy programs and governance that turn raw metrics into decisions and sustainable revenue."
       },
       {
-        id: "betting",
-        title: "Betting & iGaming",
-        description: "Analyzing market odds dynamics, user betting behavior, attribution models, and data-driven ad operations in the iGaming ecosystem.",
-        tags: ["iGaming Analytics", "Ad Operations", "Market Intelligence"],
-        icon: "betting"
-      },
-      {
-        id: "open-data",
-        title: "World Statistics & Open Data",
-        description: "Exploring global macroeconomic datasets, public open data APIs, and metric-backed insights across healthcare, finance, and demographics.",
-        tags: ["Open Data", "Global Stats", "Data Analysis"],
-        icon: "data"
-      },
-      {
-        id: "education",
-        title: "Education & Data Literacy",
-        description: "Fostering data literacy across organizations, mentoring non-profit and analytics teams (e.g. at Dobrodata), public speaking at conferences, and hosting data podcasts.",
-        tags: ["Mentorship", "Dobrodata", "Public Speaking"],
-        icon: "education",
-        link: "https://dobrodata.cz/mentori/antonin-kucera/",
-        linkText: "Mentoring @ Dobrodata →"
-      },
-      {
-        id: "projects",
-        title: "Projects & Open Source",
-        description: "Open-source SQL/Python transformation tools, data pipeline scripts, dbt models, and analytical experiments hosted on GitHub.",
-        tags: ["GitHub", "Python", "SQL", "Open Source"],
-        icon: "github",
-        link: "https://github.com/antoninkucera",
-        linkText: "github.com/antoninkucera →"
-      },
-      {
-        id: "investments",
-        title: "Tech Investments & Market Telemetry",
-        description: "Evaluating emerging cloud tech, AI infrastructure, and quantitative telemetry of the AI & Data job market across 500+ S&P enterprises at Vector87.",
-        tags: ["Vector87", "Market Telemetry", "AI Trends", "Fintech"],
-        icon: "tech",
-        link: "https://vector87.com/",
-        linkText: "vector87.com →"
+        id: "sports-data",
+        title: "Sports data & iGaming",
+        description: "Real-time match data, fan engagement, odds dynamics and data-driven ad operations at global scale."
       }
+    ],
+    alsoLabel: "Also",
+    also: [
+      { label: "mentoring at Dobrodata", url: "https://dobrodata.cz/mentori/antonin-kucera/" },
+      { label: "open-source SQL & Python on GitHub", url: "https://github.com/antoninkucera" },
+      { label: "AI & data job-market telemetry at Vector87", url: "https://vector87.com/" },
+      { label: "open data & world statistics" }
     ]
+  },
+  writing: {
+    title: "Writing",
+    btnSubscribe: "Subscribe on Substack",
+    viewAll: "All articles on Substack",
+    dateLocale: "en-GB"
   },
   speaking: {
-    title: "🎙️ Public Speaking & Knowledge Sharing",
-    subtitle: "I am passionate about sharing my experience in building data teams and advocating for data culture.",
-    items: [
-      {
-        date: "26.11.2026",
-        title: "Panel: AI už máme. A co teď?",
-        event: "Primetime for Big Data 2026",
-        eventLink: "https://www.primetimefor.cz",
-        talkLink: "https://www.primetimefor.cz/program",
-        type: "conference"
-      },
-      {
-        date: "26.5.2026",
-        title: "Panel: Technical Debt as a Strategic Lever",
-        event: "IDC CIO Summit Czechia 2026",
-        eventLink: "https://event.idc.com/event/cio-summit-czechia/",
-        talkLink: "https://event.idc.com/event/cio-summit-czechia/agenda/",
-        type: "conference"
-      },
-      {
-        date: "27.11.2025",
-        title: "BI leader: agent with a licence \"to change\"",
-        event: "DataDay 2025",
-        eventLink: "http://dataday.cz",
-        pdfLink: "https://akucera.eu/wp-content/uploads/2025/12/dataday_2025_final_final.pdf",
-        type: "conference"
-      },
-      {
-        date: "17.3.2025",
-        title: "IT Talks podcast interview",
-        event: "IT Talks Podcast",
-        videoLink: "https://www.youtube.com/watch?v=D3-n9W7-Mcg",
-        type: "podcast"
-      },
-      {
-        date: "20.11.2024",
-        title: "Data Cleaning with SQL and ML",
-        event: "DataDay 2024",
-        eventLink: "http://dataday.cz",
-        pdfLink: "https://akucera.eu/wp-content/uploads/2025/12/dataday_1124_final.pdf",
-        type: "conference"
-      },
-      {
-        date: "14.9.2024",
-        title: "MeasureCamp Czechia 2023 / 2024",
-        event: "MeasureCamp Czechia",
-        talkLink: "https://czechia.measurecamp.org/2023/09/14/measurecamp-czechia-2023/",
-        type: "conference"
-      },
-      {
-        date: "25.5.2023",
-        title: "Global Expansion based on Data",
-        event: "BI Meetup",
-        talkLink: "https://cz.linkedin.com/posts/antoninkucera_dostal-jsem-mo%C5%BEnost-promluvit-na-bi-networking-activity-7062419892796317696-kzQB",
-        type: "meetup"
-      },
-      {
-        date: "23.5.2023",
-        title: "dCast - I see business intelligence as the brain of the company",
-        event: "dCast Podcast",
-        talkLink: "https://open.spotify.com/episode/3KPbPpOyFbZvxO5GQXOfvl?si=9J6vYAz5TGCK-brA823Snw",
-        type: "podcast"
-      },
-      {
-        date: "26.1.2023",
-        title: "DataTalk podcast #23 - Head of BI at Livesport",
-        event: "DataTalk Podcast",
-        talkLink: "https://open.spotify.com/episode/4YYogcfxPUOQYBEgid4czi",
-        additionalLinks: [
-          { label: "Ceskepodcasty.cz", url: "https://ceskepodcasty.cz/podcast/data-talk/data-talk-23-antonin-kucera-livesport" },
-          { label: "DataTalk.cz", url: "https://www.datatalk.cz/podcast/epizoda-23" }
-        ],
-        type: "podcast"
-      },
-      {
-        date: "4.1.2023",
-        title: "SharkTalk - Not all analysts are the same!",
-        event: "SharkTalk",
-        videoLink: "https://www.youtube.com/watch?v=13gLng75IgQ",
-        type: "podcast"
-      },
-      {
-        date: "10.6.2022",
-        title: "Being data-informed, not data-driven",
-        event: "WebExpo Conference 2022",
-        talkLink: "https://webexpo.net/prague2022/talk/being-data-informed-not-data-driven-is-where-it-s-at.html",
-        videoLink: "https://slideslive.com/38984439/being-datainformed-not-datadriven?ref=folder-104209",
-        type: "conference"
-      },
-      {
-        date: "21.10.2021",
-        title: "Cookie bar optimization: Possible impact on data quality",
-        event: "Data Restart 2021",
-        talkLink: "https://www.datarestart.cz/2021",
-        type: "conference"
-      },
-      {
-        date: "4.9.2021",
-        title: "Cookie bar optimization",
-        event: "MeasureCamp Czechia 2021",
-        type: "conference"
-      },
-      {
-        date: "5.9.2020",
-        title: "From raw data to User Journey",
-        event: "MeasureCamp Czechia 2020",
-        talkLink: "https://docs.google.com/presentation/d/1mRk4UIY0XuUFhj4dYue0_K3uYtA-e2GoJ60GkLnlvPs/edit#slide=id.g944c65bc40_0_19",
-        eventLink: "https://czechia.measurecamp.org/",
-        type: "conference"
-      },
-      {
-        date: "21.11.2019",
-        title: "Data analytics for 130+ applications",
-        event: "Tech Event",
-        videoLink: "https://www.youtube.com/watch?v=Des8UJYxdPE",
-        type: "conference"
-      }
-    ]
+    title: "Speaking",
+    subtitle: "Conferences, panels and podcasts on building data teams and data culture.",
+    chartLabel: "Talks per year",
+    colDate: "Date",
+    colTalk: "Talk",
+    colEvent: "Event",
+    colMaterial: "Material",
+    linkLabel: "Link",
+    videoLabel: "Video",
+    pdfLabel: "Slides",
+    items: speakingItems
   },
   contact: {
-    title: "Let's Connect",
-    subtitle: "I am always looking for new ways to leverage data to enhance user experience. Whether you are a fellow data leader, analyst, or event organizer, I'd love to connect.",
-    nameLabel: "Your Name",
-    emailLabel: "Your Email",
+    title: "Let's talk data.",
+    subtitle: "Fellow data leader, analyst or event organizer? I'm happy to speak, mentor or compare notes.",
+    nameLabel: "Name",
+    emailLabel: "Email",
     messageLabel: "Message",
-    submitBtn: "Send Message",
+    submitBtn: "Send message",
     sending: "Sending...",
-    success: "Thank you! Your message has been sent successfully.",
-    error: "Could not send form directly. Opening your email client...",
-    spamNote: "Protected against spam (Honeypot active)."
+    sent: "Sent",
+    success: "Thank you! Your message has been sent.",
+    error: "Could not send the form directly. Opening your email client...",
+    spamNote: "Protected against spam.",
+    mailSubject: "Message from akucera.eu from"
+  },
+  footer: {
+    rights: "All rights reserved."
   }
 };
 
@@ -336,125 +302,88 @@ export const contentCS: Content = {
     description: "Antonín Kučera je Head of BI v Livesportu a Data Strategist. Zaměření na sportovní data, AI v analytice, datové strategie a iGaming."
   },
   nav: {
-    about: "O mně",
-    topics: "Témata & Oblasti",
+    topics: "Témata",
+    writing: "Články",
     speaking: "Přednášky",
-    substack: "Substack",
     contact: "Kontakt",
-    langSwitch: "EN",
     langSwitchUrl: "/",
     langSwitchLabel: "English version"
   },
   hero: {
-    tagline: "Head of BI @ Livesport · Data Strategist · AI & Cloud",
+    eyebrow: "Head of BI, Data Science & Ad Ops · Livesport",
     title1: "Být data-informed,",
-    title2: "nejen data-driven",
-    description: "Jsem Antonín Kučera, lídr v oblasti dat a Business Intelligence s více než 13 lety praxe. V Livesportu vedu BI, Data Science a Ad Operations týmy. Pomáhám firmám přejít od pouhého shromažďování dat k jejich reálnému využití pro rozhodování.",
-    btnSubstack: "Číst Substack",
-    btnVector87: "Vector87 (Tržní telemetrie)",
-    btnGithub: "GitHub"
+    title2: "nejen data-driven.",
+    description: "Stavím datovou kulturu, ve které data opravdu mění rozhodnutí. Přes 13 let v digitálním poradenství a Business Intelligence. V Livesportu vedu analytiky, datové inženýry a data scientisty pro produkt se 100M+ fanoušky.",
+    btnNewsletter: "Číst newsletter",
+    moreAbout: "Více o mně"
   },
-  bio: {
-    badge: "13+ let zkušeností",
-    title: "Data Strategist & Head of BI, Data Science & Ad Operations",
-    subtitle: "Stavění data-informed kultury, která přináší reálnou hodnotu.",
-    readMoreBio: "Více o mně",
-    p1: "Jsem Antonín Kučera, datový lídr s více než 13 lety zkušeností v digitálním poradenství a Business Intelligence.",
-    p2: "V současnosti působím jako Head of Business Intelligence v Livesportu, globální sportovně-technologické společnosti, kde vedu týmy analytiků, datových inženýrů a vědců.",
-    p3: "Má mise je jednoduchá: Nesprávám pouze data — stavím data-informed kulturu.",
-    p4: "Věřím, že mít data nestačí. Skutečná výzva a moje vášeň spočívá v datové strategii, governance, AI a datové gramotnosti. Zaměřuji se na posun od slepé důvěry v čísla k inteligentnímu „data-informed“ rozhodování, které přináší reálnou hodnotu a spokojenost uživatelů.",
-    vseTag: "Inženýrský titul (Ing.) v oboru Informační management z VŠE v Praze"
-  },
-  substack: {
-    badge: "Substack Blog & Newsletter",
-    title: "O čem píši",
-    description: "Praktické poznatky o BigQuery, LLM agentech v analytice, stavění datových týmů a firemní architektuře.",
-    btnSubscribe: "Odebírat na Substacku",
-    hint: "Pravidelné články na antoninkucera.substack.com"
-  },
+  stats: [
+    { value: "13+", label: "let v datech a BI" },
+    { value: "100M+", label: "fanoušků v datech, se kterými pracuji" },
+    { value: "{talks}", label: "přednášek a podcastů od roku {since}" },
+    { value: "VŠE", label: "Ing., Informační management" }
+  ],
   topicsSection: {
-    title: "Témata & Hlavní Oblasti",
-    subtitle: "Klíčové domény, analytická témata a veřejné aktivity.",
+    title: "Čemu se věnuji",
     items: [
       {
         id: "bi-ai",
-        title: "BI & AI v Datové Analytice",
-        description: "Propojování moderního Business Intelligence s generativní AI a LLM agenty v BigQuery pro automatizovanou očistu dat a rychlé vyvozování závěrů.",
-        tags: ["BigQuery", "LLM Agenti", "dbt", "Looker"],
-        icon: "ai"
-      },
-      {
-        id: "sports-data",
-        title: "Sportovní Data & Fotbalová Analytika",
-        description: "Zpracování a analytika reálných sportovních dat, zápasových statistik a chování fanoušků pro více než 100 milionů globálních uživatelů.",
-        tags: ["Sportovní Analytika", "Real-Time Data", "Livesport"],
-        icon: "sports"
+        title: "BI & AI v analytice",
+        description: "Generativní AI a LLM agenti přímo v BigQuery pro čištění dat a hledání závěrů, nad moderním stackem s dbt a Lookerem."
       },
       {
         id: "strategy",
-        title: "Datové Strategie & Governance",
-        description: "Návrh firemních datových strategií, datové governance a programů datové gramotnosti pro přeměnu čísel v udržitelné příjmy.",
-        tags: ["Data Governance", "Datová Kultura", "GCP Architektura"],
-        icon: "strategy"
+        title: "Datová strategie & governance",
+        description: "Roadmapy, programy datové gramotnosti a governance, díky kterým se z čísel stávají rozhodnutí a udržitelné příjmy."
       },
       {
-        id: "betting",
-        title: "Sázení & iGaming Analytika",
-        description: "Analýza kurzových trhů, sázkového chování uživatelů, atribučních modelů a datového řízení reklamy (Ad Operations) v iGaming prostředí.",
-        tags: ["iGaming Analytika", "Ad Operations", "Market Intelligence"],
-        icon: "betting"
-      },
-      {
-        id: "open-data",
-        title: "Světová Statistika & Open Data",
-        description: "Zkoumání globálních makroekonomických dat, veřejných rozhraní Open Data a transparentní analytika sociálních a finančních trendů.",
-        tags: ["Open Data", "Globální Statistiky", "Datová Analýza"],
-        icon: "data"
-      },
-      {
-        id: "education",
-        title: "Vzdělávání & Datová Gramotnost",
-        description: "Rozvíjení datové gramotnosti napříč firmou, mentoring neziskových i analytických týmů (mj. v Dobrodata), přednášky a podcasty.",
-        tags: ["Mentoring", "Dobrodata", "Přednášky"],
-        icon: "education",
-        link: "https://dobrodata.cz/mentori/antonin-kucera/",
-        linkText: "Mentoring v Dobrodata →"
-      },
-      {
-        id: "projects",
-        title: "Projekty & Open Source",
-        description: "Veřejné SQL/Python skripty, transformace, dbt modely a výzkumné datové repozitáře dostupné na GitHubu.",
-        tags: ["GitHub", "Python", "SQL", "Open Source"],
-        icon: "github",
-        link: "https://github.com/antoninkucera",
-        linkText: "github.com/antoninkucera →"
-      },
-      {
-        id: "investments",
-        title: "Investice & Tržní Telemetrie",
-        description: "Hodnocení moderních cloudových technologií, AI infrastruktury a kvantitativní telemetrie trhu práce v oblasti AI a dat napříč S&P 500 na Vector87.",
-        tags: ["Vector87", "Tržní telemetrie", "AI Trendy", "Fintech"],
-        icon: "tech",
-        link: "https://vector87.com/",
-        linkText: "vector87.com →"
+        id: "sports-data",
+        title: "Sportovní data & iGaming",
+        description: "Zápasová data v reálném čase, chování fanoušků, dynamika kurzů a datově řízené Ad Operations v globálním měřítku."
       }
+    ],
+    alsoLabel: "Dále",
+    also: [
+      { label: "mentoring v Dobrodata", url: "https://dobrodata.cz/mentori/antonin-kucera/" },
+      { label: "open-source SQL a Python na GitHubu", url: "https://github.com/antoninkucera" },
+      { label: "telemetrie trhu práce v AI a datech na Vector87", url: "https://vector87.com/" },
+      { label: "open data a světová statistika" }
     ]
   },
+  writing: {
+    title: "Články",
+    btnSubscribe: "Odebírat na Substacku",
+    viewAll: "Všechny články na Substacku",
+    dateLocale: "cs-CZ"
+  },
   speaking: {
-    title: "🎙️ Přednášky, Podcasty & Eventy",
-    subtitle: "Rád sdílím zkušenosti s budováním datových týmů a rozvojem datové kultury.",
-    items: contentEN.speaking.items
+    title: "Přednášky",
+    subtitle: "Konference, panely a podcasty o budování datových týmů a datové kultury.",
+    chartLabel: "Počet vystoupení po letech",
+    colDate: "Datum",
+    colTalk: "Téma",
+    colEvent: "Akce",
+    colMaterial: "Materiály",
+    linkLabel: "Odkaz",
+    videoLabel: "Video",
+    pdfLabel: "Slidy",
+    items: speakingItems
   },
   contact: {
     title: "Napište mi",
     subtitle: "Chcete zprovoznit GCP datovou architekturu, zapojit AI do BI nebo mě pozvat na přednášku?",
-    nameLabel: "Vaše jméno",
-    emailLabel: "Váš e-mail",
+    nameLabel: "Jméno",
+    emailLabel: "E-mail",
     messageLabel: "Zpráva",
     submitBtn: "Odeslat zprávu",
     sending: "Odesílám...",
+    sent: "Odesláno",
     success: "Děkuji! Zpráva byla v pořádku odeslána.",
     error: "Formulář nelze přímo odeslat. Otevírám e-mailový klient...",
-    spamNote: "Ochrana proti spamu (Honeypot active)."
+    spamNote: "Chráněno proti spamu.",
+    mailSubject: "Zpráva z webu od"
+  },
+  footer: {
+    rights: "Všechna práva vyhrazena."
   }
 };
